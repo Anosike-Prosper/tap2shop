@@ -12,39 +12,41 @@ import {
   UpdateDateColumn,
   OneToMany,
 } from 'typeorm';
+import { Role } from '../../../common/enums/user-type.enum';
+import { Product } from 'src/app/products/entities/product.entity';
 
 @Entity()
 export class User {
   @PrimaryGeneratedColumn()
-  id: number;
+  id!: number;
 
   @Column({ unique: true })
-  email: string;
+  email!: string;
 
   @Column()
-  password: string;
+  password!: string;
 
   @Column({ nullable: true })
-  firstName: string;
+  firstName!: string;
 
   @Column({ nullable: true })
-  lastName: string;
+  lastName!: string;
 
   @Column({ default: false })
-  isVerified: boolean;
+  isVerified!: boolean;
+
+  @Column({ type: 'enum', enum: Role, default: Role.USER })
+  role!: Role;
 
   @OneToMany(() => PasswordResetToken, (token) => token.user)
-  passwordResetTokens: PasswordResetToken[];
+  passwordResetTokens!: PasswordResetToken[];
 
-  // @Column({ type: 'text', nullable: true })
-  // resetPasswordToken: string | null;
-
-  // @Column({ type: 'timestamptz', nullable: true })
-  // resetPasswordExpires: Date | null;
+  @OneToMany(() => Product, (product) => product.createdBy)
+  products!: Product[];
 
   @CreateDateColumn()
-  createdAt: Date;
+  createdAt!: Date;
 
   @UpdateDateColumn()
-  updatedAt: Date;
+  updatedAt!: Date;
 }

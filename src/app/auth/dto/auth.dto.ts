@@ -9,6 +9,10 @@ export class RegisterDto {
   @MinLength(6)
   @IsNotEmpty()
   password!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  role!: string;
 }
 
 export class LoginDto {

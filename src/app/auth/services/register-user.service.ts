@@ -8,6 +8,7 @@ import { ConflictException } from '@nestjs/common';
 import { hash, compare } from 'bcrypt';
 import { Repository } from 'typeorm';
 import { UnauthorizedException } from '@nestjs/common';
+import { Role } from 'src/common/enums/user-type.enum';
 
 @Injectable()
 export class RegisterUserService {
@@ -26,7 +27,10 @@ export class RegisterUserService {
     const user = this.userRepository.create({
       email: dto.email,
       password: await hash(dto.password, 10),
+      role: dto.role as Role,
     });
+
+    console.log('user', user);
 
     return this.userRepository.save(user);
   }

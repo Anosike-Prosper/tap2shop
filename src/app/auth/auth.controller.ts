@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Post, UseGuards, Req } from '@nestjs/common';
-import { RegisterDto } from './dto/auth.dto';
+import { LoginDto, RegisterDto } from './dto/auth.dto';
 import { LoginUserService } from './services/login-user.service';
 import { RegisterUserService } from './services/register-user.service';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
@@ -18,12 +18,13 @@ export class AuthController {
 
   @Post('signup')
   async register(@Body() body: RegisterDto) {
+    console.log('--------------', body);
     const user = await this.registerUserService.create(body);
     return { success: true, message: 'User registered', data: user };
   }
 
   @Post('signin')
-  async signin(@Body() body: RegisterDto) {
+  async signin(@Body() body: LoginDto) {
     const data = await this.loginUserService.login(body);
     return { success: true, message: 'Login successful', data };
   }
